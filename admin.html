@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel · Favoritei Tudo</title>
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@1,700&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.painel{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.painel h1{font:700 italic 32px/1.1 'Playfair Display',serif;margin:0 0 4px}
+.caixa{background:#fff;border-radius:18px;padding:18px;box-shadow:var(--sh);margin-top:18px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input[type=text],input[type=url],input[type=email],input[type=password],input[type=number],select{width:100%;min-height:46px;border:2px solid var(--areia);border-radius:12px;padding:0 12px;font-size:16px;background:#fff;color:var(--vinho)}
+.linha{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--pri);color:#fff;font:700 15px Quicksand,sans-serif;cursor:pointer}
+.btn.sec{background:var(--vinho)}.btn.leve{background:#fff;color:var(--vinho);border:2px solid var(--vinho)}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--areia)}
+.item img,.item .ph{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--areia)}
+.item b{display:block;font:700 15px Quicksand,sans-serif}
+.item small{color:var(--suave)}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--fundo);margin-left:6px}
+.msg{min-height:22px;font-weight:600;color:var(--pri);margin-top:8px}
+.ck{display:flex;align-items:center;gap:8px;font-weight:600;margin-top:12px}
+.ck input{width:20px;height:20px}
+</style>
+</head>
+<body>
+<div class="painel">
+  <h1>Painel dos links</h1>
+  <p style="margin:0;color:var(--suave)">Adicione produtos e coleções. O site atualiza na hora.</p>
+
+  <section class="caixa" id="entrar" hidden>
+    <form id="fLogin">
+      <label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required>
+      <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required>
+      <p style="margin-top:14px"><button class="btn" type="submit">Entrar</button></p>
+      <p class="msg" id="msgLogin"></p>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <div class="caixa">
+      <form id="fProd">
+        <input type="hidden" id="pid">
+        <h2 style="margin:0;font:700 20px Quicksand" id="tituloForm">Novo produto</h2>
+        <label for="pnome">Nome curto</label><input id="pnome" type="text" maxlength="80" required placeholder="Mouse sem fio com luz">
+        <label for="plink">Link de afiliada</label><input id="plink" type="url" required placeholder="https://s.shopee.com.br/...">
+        <div class="linha">
+          <div><label for="psec">Coleção</label><select id="psec"></select></div>
+          <div><label for="pordem">Ordem</label><input id="pordem" type="number" value="1" min="0"></div>
+        </div>
+        <label for="pfoto">Foto (quadrada fica melhor)</label><input id="pfoto" type="file" accept="image/png,image/jpeg,image/webp">
+        <label class="ck"><input id="pdest" type="checkbox"> Achadinho do dia (aparece em destaque no topo)</label>
+        <label class="ck"><input id="pativo" type="checkbox" checked> Visível no site</label>
+        <p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit">Salvar produto</button><button class="btn leve" type="button" id="limpar">Limpar</button></p>
+        <p class="msg" id="msgProd"></p>
+      </form>
+    </div>
+
+    <div class="caixa">
+      <form id="fSec">
+        <input type="hidden" id="sid">
+        <h2 style="margin:0;font:700 20px Quicksand">Coleção (um vídeo ou tema)</h2>
+        <div class="linha">
+          <div><label for="stit">Título</label><input id="stit" type="text" maxlength="60" required placeholder="Presentes pro namorado gamer"></div>
+          <div><label for="ssub">Subtítulo</label><input id="ssub" type="text" maxlength="80" placeholder="do vídeo de 08/12"></div>
+        </div>
+        <label for="sordem">Ordem (menor aparece primeiro)</label><input id="sordem" type="number" value="0">
+        <p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="submit">Salvar coleção</button><button class="btn leve" type="button" id="limparSec">Limpar</button></p>
+        <p class="msg" id="msgSec"></p>
+      </form>
+    </div>
+
+    <div class="caixa" id="listaAdmin"></div>
+    <p style="margin-top:18px"><button class="btn leve" id="sair" type="button">Sair</button> <a href="/" style="margin-left:10px;font-weight:600">ver o site →</a></p>
+  </section>
+
+  <section class="caixa" id="semConfig" hidden>
+    <p><b>Falta configurar o Supabase.</b> Preencha SUPABASE_URL e SUPABASE_ANON_KEY em <code>config.js</code> e publique de novo.</p>
+  </section>
+</div>
+
+<script src="/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

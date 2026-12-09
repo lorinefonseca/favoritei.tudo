@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favoritei Tudo · achadinhos da Shopee</title>
+<meta name="description" content="Todos os achadinhos da Favoritei Tudo em um só lugar: links da Shopee garimpados e testados.">
+<meta property="og:title" content="Favoritei Tudo · achadinhos da Shopee">
+<meta property="og:description" content="Seu próximo favorito está aqui ♡">
+<meta property="og:image" content="/img/kit.webp">
+<meta name="theme-color" content="#C72F52">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,500;1,700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topo"><div class="ava" role="img" aria-label="Ícone da Favoritei Tudo"></div></header>
+<div class="wrap">
+  <section class="cartao">
+    <h1><i>achadinhos da</i>Favoritei Tudo</h1>
+    <p>Seu próximo favorito está aqui. Tudo garimpado na Shopee ♡</p>
+    <span class="balao" aria-hidden="true">garimpei pra você</span>
+    <img class="gato" src="/img/gato-sacolas.webp" alt="">
+  </section>
+
+  <a id="destaque" class="destaque" hidden></a>
+
+  <div class="ferramentas">
+    <div class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="procurar um achadinho…" aria-label="Procurar produto"></div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Coleções"></div>
+  </div>
+
+  <main id="lista"><p class="carregando">carregando os achadinhos…</p></main>
+  <p class="vazio" id="vazio">hmm, não achei esse… tenta outra palavra ♡</p>
+</div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="/config.js"></script>
+<script src="/dados-exemplo.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
