@@ -69,10 +69,10 @@ with s as (
 )
 insert into public.produtos (secao_id, nome, link, foto_url, ordem, destaque)
 select s.id, p.nome, p.link, p.foto, p.ordem, p.destaque from s, (values
-  ('Kit mouse gamer + mousepad LED RGB', 'https://s.shopee.com.br/2gDKnsYeqo', '/img/kit.webp', 1, true),
-  ('Mousepad grande com apoio de pulso', 'https://s.shopee.com.br/4qHpNtq03l', '/img/pad.webp', 2, false),
-  ('Suporte pra 2 controles + headset',  'https://s.shopee.com.br/20xe0i92nZ', '/img/suporte.webp', 3, false),
-  ('Mouse sem fio com luz',              'https://s.shopee.com.br/5VXWBA47EF', '/img/mouse.webp', 4, false)
+  ('Kit mouse gamer + mousepad LED RGB', 'https://s.shopee.com.br/2gDKnsYeqo', '/img/kit-v2.webp', 1, true),
+  ('Mousepad grande com apoio de pulso', 'https://s.shopee.com.br/4qHpNtq03l', '/img/pad-v2.webp', 2, false),
+  ('Suporte pra 2 controles + headset',  'https://s.shopee.com.br/20xe0i92nZ', '/img/suporte-v2.webp', 3, false),
+  ('Mouse sem fio com luz',              'https://s.shopee.com.br/5VXWBA47EF', '/img/mouse-v2.webp', 4, false)
 ) as p(nome, link, foto, ordem, destaque);
 
 with s as (
